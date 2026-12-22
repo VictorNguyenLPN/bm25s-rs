@@ -1,0 +1,64 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\title{bm25-rs: A Rust implementation of bm25s}
+\author{}
+% Use \IEEEauthorblockN and \IEEEauthorblockA inside \author for the author and affiliation.
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report compares the Rust port with the reference Python implementation
+of BM25S on retrieval behavior, index compatibility, and performance.
+% Summarize the measured findings when available.
+\end{abstract}
+\begin{IEEEkeywords}
+BM25, information retrieval, Rust
+\end{IEEEkeywords}
+
+\section{Introduction}
+% State the motivation for the Rust port and the questions the evaluation answers.
+
+\section{Related Work}
+BM25S computes BM25 scores at index time and stores them in a sparse
+matrix~\cite{bm25s-paper}.
+
+\section{Implementation}
+% Describe the Rust indexing and retrieval pipeline, including index compatibility.
+
+\section{Experiments}
+The reference implementation is BM25S 0.3.17~\cite{bm25s-release}.
+% Record the compatibility fixtures, benchmark dataset, metrics, settings,
+% and commands used to reproduce the comparison.
+
+\section{Results and Analysis}
+% Replace the pending row with evidenced differences and include units in numeric rows.
+% Explain their effect and scope in the text.
+\begin{table}[!ht]
+\caption{Comparison with BM25S 0.3.17}
+\label{tab:differences}
+\centering
+\begin{tabularx}{\columnwidth}{@{}XrrrX@{}}
+\toprule
+Case or metric & Python & Rust & Delta & Effect \\
+\midrule
+\multicolumn{5}{@{}l@{}}{Comparison pending.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+% Summarize the verified findings and the limits of the evaluation.
+
+\begin{thebibliography}{9}
+\bibitem{bm25s-paper}
+X. H. Lù, ``BM25S: Orders of magnitude faster lexical search via eager
+sparse scoring,'' \href{https://arxiv.org/abs/2407.03618}{arXiv:2407.03618}, 2024.
+
+\bibitem{bm25s-release}
+X. H. Lù, \emph{BM25S 0.3.17}.
+\href{https://github.com/xhluca/bm25s/releases/tag/0.3.17}{GitHub release}.
+\end{thebibliography}
+\end{document}
