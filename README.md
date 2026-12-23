@@ -10,7 +10,7 @@
 <table>
   <tr>
     <td><a href="https://github.com/VictorNguyenLPN/bm25s-rs">💻 GitHub</a></td>
-    <td><a href="report/report.pdf">📄 Technical Report</a></td>
+    <td><a href="https://huggingface.co/datasets/loveCiForever/bm25s-rs">📊 Benchmark Results</a></td>
     <td><a href="#install">🛠️ Installation</a></td>
   </tr>
 </table>
