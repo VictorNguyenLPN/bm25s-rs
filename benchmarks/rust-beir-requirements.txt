@@ -1,0 +1,7 @@
+bm25s==0.3.17
+numpy==1.26.4
+pyarrow==17.0.0
+pystemmer==2.2.0.1
+pytrec-eval-terrier==0.5.10
+scipy==1.17.1
+tqdm==4.66.4

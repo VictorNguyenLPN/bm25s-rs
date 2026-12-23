@@ -1,4 +1,4 @@
-# bm25s-rush
+# bm25s-rs
 
 ## Skills
 

@@ -1,0 +1,11 @@
+bm25s==0.1.7
+jax==0.4.30
+jaxlib==0.4.30
+ml-dtypes==0.5.4
+numpy==1.26.4
+opt-einsum==3.4.0
+pyarrow==17.0.0
+pystemmer==2.2.0.1
+pytrec-eval-terrier==0.5.10
+scipy==1.13.1
+tqdm==4.66.4

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - name: Format
+        run: cargo +stable fmt --all --check
+      - name: Test
+        run: cargo +stable test --locked
+      - name: Lint
+        run: cargo +stable clippy --locked --all-targets -- -D warnings
+      - name: Build CLI
+        run: cargo +stable build --locked
+      - name: Exercise Hub and MCP without credentials or internet access
+        run: python tools/smoke_integrations.py --binary target/debug/bm25s-rs
+      - name: Check Rust API docs
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo +stable doc --locked --no-deps
+      - name: Compare saved indexes with BM25S Python
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python -m pip install -r tools/requirements-reference.txt PyStemmer==2.2.0.3
+          python tools/python_extended_reference.py --rust-cli target/debug/bm25s-rs --output target/reference.json
+          diff -u tests/fixtures/python/extended.json target/reference.json

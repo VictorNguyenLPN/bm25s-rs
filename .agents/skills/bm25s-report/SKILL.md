@@ -1,6 +1,6 @@
 ---
 name: bm25s-report
-description: Write or revise the bm25s-rush comparison as an IEEE LaTeX paper and prepare its arXiv source bundle. Use verified compatibility tests and retrieval benchmarks.
+description: Write or revise the bm25s-rs comparison as an IEEE LaTeX paper and prepare its arXiv source bundle. Use verified compatibility tests and retrieval benchmarks.
 ---
 
 # Write the BM25S comparison report

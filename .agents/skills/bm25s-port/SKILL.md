@@ -1,6 +1,6 @@
 ---
 name: bm25s-port
-description: Implement or verify bm25s-rush against xhluca/bm25s. Use for tokenizer, scoring, ranking, CLI, index interoperability, and retrieval benchmarks.
+description: Implement or verify bm25s-rs against xhluca/bm25s. Use for tokenizer, scoring, ranking, CLI, index interoperability, and retrieval benchmarks.
 ---
 
 # Port BM25S to Rust
