@@ -31,9 +31,7 @@ jobs:
         run: cargo +stable clippy --locked --all-targets -- -D warnings
       - name: Build CLI
         run: cargo +stable build --locked
-      - name: Exercise Hub and MCP without credentials or internet access
-        run: python tools/smoke_integrations.py --binary target/debug/bm25s-rs
-      - name: Check Rust API docs
+      - name: Build crate documentation
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo +stable doc --locked --no-deps

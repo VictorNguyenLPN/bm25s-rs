@@ -1,8 +1,6 @@
-#![doc = include_str!("../docs/api.md")]
+//! BM25S eager sparse retrieval with BM25S-compatible NumPy indexes.
 
 mod corpus;
-pub mod hub;
-pub mod mcp;
 mod scoring;
 mod storage;
 mod tokenizer;

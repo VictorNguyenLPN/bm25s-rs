@@ -5,20 +5,16 @@ edition = "2024"
 description = "A Rust implementation of BM25S eager sparse retrieval"
 repository = "https://github.com/VictorNguyenLPN/bm25s-rs"
 license = "MIT"
-include = ["src/**", "tests/**", "examples/**", "docs/api.md", "tools/package_release.py", "tools/smoke_integrations.py", "README.md", "LICENSE", "LICENSE.upstream", "Cargo.toml", "Cargo.lock"]
+include = ["src/**", "tests/**", "examples/**", "benchmarks/rust-vs-python.png", "README.md", "LICENSE", "LICENSE.upstream", "Cargo.toml", "Cargo.lock"]
 
 [dependencies]
 bytemuck = "1"
 clap = { version = "4", features = ["derive"] }
 csv = "1"
-futures-util = "0.3"
-hf-hub = "1.0"
 memmap2 = "0.9"
 npyz = "0.9"
 regex = "1"
-rmcp = { version = "3.17", default-features = false, features = ["macros", "server", "transport-io"] }
 rust-stemmers = "1.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 tempfile = "3"
-tokio = { version = "1", features = ["fs", "rt-multi-thread"] }

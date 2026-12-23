@@ -1,11 +1,9 @@
 use std::fs::{self, File};
-use std::future::Future;
 use std::io::{self, BufReader, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use bm25s_rs::hub::{Hub, UploadOptions};
-use bm25s_rs::{Index, Method, Scoring, Tokenizer, mcp};
+use bm25s_rs::{Index, Method, Scoring, Tokenizer};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -58,56 +56,6 @@ enum Command {
         weight_mask: Option<PathBuf>,
         #[arg(required_unless_present = "queries")]
         query: Option<String>,
-    },
-    /// Download or publish an index on a Hugging Face model repository.
-    Hub {
-        #[command(subcommand)]
-        command: HubCommand,
-    },
-    /// Serve the index to a local MCP client.
-    Mcp {
-        #[command(subcommand)]
-        command: McpCommand,
-    },
-}
-
-#[derive(Subcommand)]
-enum HubCommand {
-    /// Download a revision into a new local index directory.
-    Download {
-        repo_id: String,
-        #[arg(short, long)]
-        output: PathBuf,
-        #[arg(long, default_value = "main")]
-        revision: String,
-        /// Download scores and vocabulary without the optional document corpus.
-        #[arg(long)]
-        no_corpus: bool,
-    },
-    /// Commit a local index to a model repository. New repositories default to private.
-    Upload {
-        repo_id: String,
-        #[arg(short, long)]
-        index: PathBuf,
-        #[arg(long, default_value = "main")]
-        revision: String,
-        #[arg(long, default_value = "Update BM25S index")]
-        commit_message: String,
-        /// Give a new repository public visibility.
-        #[arg(long)]
-        public: bool,
-    },
-}
-
-#[derive(Subcommand)]
-enum McpCommand {
-    /// Launch the retrieve and get_info tools over stdio.
-    Launch {
-        #[arg(long)]
-        index_dir: PathBuf,
-        /// Memory-map files that stay unchanged for the entire server session.
-        #[arg(long)]
-        mmap: bool,
     },
 }
 
@@ -166,45 +114,6 @@ fn run(cli: Cli) -> io::Result<()> {
             }
             writeln!(stdout)
         }
-        Command::Hub { command } => run_async(async {
-            let hub = Hub::new()?;
-            match command {
-                HubCommand::Download {
-                    repo_id,
-                    output,
-                    revision,
-                    no_corpus,
-                } => {
-                    let commit = hub
-                        .download(&repo_id, &revision, &output, !no_corpus)
-                        .await?;
-                    println!("Downloaded {repo_id}@{commit} to {}", output.display());
-                }
-                HubCommand::Upload {
-                    repo_id,
-                    index,
-                    revision,
-                    commit_message,
-                    public,
-                } => {
-                    let options = UploadOptions {
-                        revision: &revision,
-                        commit_message: &commit_message,
-                        private: !public,
-                    };
-                    let commit = hub.upload(&repo_id, index, options).await?;
-                    if let Some(commit) = commit {
-                        println!("Committed index to {repo_id} ({commit})");
-                    } else {
-                        println!("Committed index to {repo_id}");
-                    }
-                }
-            }
-            Ok(())
-        }),
-        Command::Mcp {
-            command: McpCommand::Launch { index_dir, mmap },
-        } => run_async(mcp::serve_stdio(open_index(index_dir, mmap)?)),
     }
 }
 
@@ -215,14 +124,6 @@ fn open_index(path: PathBuf, mmap: bool) -> io::Result<Index> {
     } else {
         Index::load(path)
     }
-}
-
-fn run_async(future: impl Future<Output = io::Result<()>>) -> io::Result<()> {
-    tokio::runtime::Builder::new_multi_thread()
-        .worker_threads(2)
-        .enable_all()
-        .build()?
-        .block_on(future)
 }
 
 fn main() -> ExitCode {
