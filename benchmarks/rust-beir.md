@@ -64,13 +64,20 @@ BM25S 0.1.7 JAX. [Results for all datasets](https://huggingface.co/datasets/love
 Use the data and historical Python environment from the
 [Python reproduction](bm25s-paper.md).
 
+If you skipped the Python baseline runs, download their archived results
+before running this comparison. If you ran the baseline locally, use those
+results directly.
+
+```bash
+hf download loveCiForever/bm25s-rs --type dataset \
+  --include 'benchmarks/results/bm25s-paper/*' --local-dir .
+```
+
 ```bash
 cargo build --locked --release --example beir_bench
 uv venv --python 3.12 target/bm25s-paper/comparison-env
 uv pip install --python target/bm25s-paper/comparison-env/bin/python \
   -r benchmarks/rust-beir-requirements.txt
-hf download loveCiForever/bm25s-rs --type dataset \
-  --include 'benchmarks/results/bm25s-paper/*' --local-dir .
 
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
 export JAX_PLATFORMS=cpu XLA_FLAGS=--xla_cpu_multi_thread_eigen=false

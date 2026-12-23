@@ -44,6 +44,8 @@ The chart focuses on throughput because mean nDCG@10 differed by only 0.00218 pe
 
 Five BEIR datasets sampled across corpus sizes. Both engines used the same buffered index, one CPU thread, and `k=1000`.
 
+To reproduce the comparison from a fresh clone, use Linux with Rust, Python 3.12, `uv`, and `hf`. Follow the [Python baseline guide](benchmarks/bm25s-paper.md#reproduce), then the [Rust and Python comparison guide](benchmarks/rust-beir.md#reproduce). For a first run, append `nfcorpus` to the data download command and limit both dataset loops to `nfcorpus`.
+
 ## Citation
 
 TBA.
